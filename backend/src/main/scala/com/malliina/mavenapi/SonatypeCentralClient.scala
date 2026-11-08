@@ -1,7 +1,7 @@
 package com.malliina.mavenapi
 
 import cats.effect.Async
-import cats.implicits.*
+import cats.implicits.{catsSyntaxMonadError, toFunctorOps}
 import com.malliina.http.{FullUrl, HttpClient}
 import com.malliina.util.AppLogger
 

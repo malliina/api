@@ -3,7 +3,7 @@ package com.malliina.pill
 import cats.Monad
 import com.malliina.http.HttpClient
 import com.malliina.push.apns.*
-import cats.implicits.*
+import cats.implicits.toFunctorOps
 import java.nio.file.Path
 
 case class APNSResult(token: APNSToken, result: Either[APNSError, APNSIdentifier]):

@@ -2,7 +2,7 @@ package com.malliina.pill.db
 
 import cats.Show
 import com.malliina.values.ValidatingCompanion
-import doobie.*
+import doobie.Meta
 
 import java.time.Instant
 

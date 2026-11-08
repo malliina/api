@@ -1,6 +1,6 @@
 package com.malliina.pill
 
-import cats.effect.*
+import cats.effect.Concurrent
 import cats.syntax.all.{toFlatMapOps, toFunctorOps}
 import com.malliina.http4s.AppImplicits
 import com.malliina.http4s.BasicApiService.noCache
@@ -8,7 +8,6 @@ import com.malliina.pill.db.PillService
 import io.circe.syntax.EncoderOps
 import io.circe.{Encoder, Json}
 import org.http4s.*
-import org.http4s.headers.`Cache-Control`
 
 class PillRoutes[F[_]: Concurrent](db: PillService[F]) extends AppImplicits[F]:
   given jsonResponses[A: Encoder]: EntityEncoder[F, A] =

@@ -27,4 +27,4 @@ object PillRowId extends ValidatedLong[PillRowId]:
   override def write(t: PillRowId): Long = t
 
 case class PillRow(id: PillRowId, token: PushToken, os: MobileOS, added: Instant)
-  derives Codec.AsObject
+  derives Codec.AsObject, doobie.Read

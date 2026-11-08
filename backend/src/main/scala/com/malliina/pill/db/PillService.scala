@@ -4,7 +4,7 @@ import com.malliina.database.DoobieDatabase
 import com.malliina.pill.db.PillService.log
 import com.malliina.pill.{DisablePillNotifications, EnablePillNotifications}
 import com.malliina.util.AppLogger
-import doobie.implicits.*
+import doobie.implicits.toSqlInterpolator
 
 object PillService:
   private val log = AppLogger(getClass)
