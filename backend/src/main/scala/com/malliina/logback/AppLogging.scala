@@ -12,7 +12,7 @@ import com.malliina.values.Literals.user
 import scala.concurrent.duration.DurationInt
 
 object AppLogging:
-  private val userAgent = s"API/${BuildInfo.version} (${BuildInfo.gitHash.take(7)})"
+  val userAgent = s"API/${BuildInfo.version} (${BuildInfo.gitHash.take(7)})"
 
   def init(): Unit =
     LogbackUtils.init(levelsByLogger =

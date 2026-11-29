@@ -2,7 +2,8 @@ package com.malliina.mavenapi
 
 import cats.effect.Async
 import cats.implicits.{catsSyntaxMonadError, toFunctorOps}
-import com.malliina.http.{FullUrl, HttpClient}
+import com.malliina.http.{FullUrl, HttpClient, HttpHeaders}
+import com.malliina.logback.AppLogging
 import com.malliina.util.AppLogger
 
 import java.net.SocketTimeoutException
@@ -28,7 +29,7 @@ class SonatypeCentralClient[F[_]: Async](http: HttpClient[F]) extends ArtifactSe
     )
     log.info(s"Fetching '$url'...")
     http
-      .getAs[CentralResponse](url)
+      .getAs[CentralResponse](url, Map(HttpHeaders.`User-Agent` -> AppLogging.userAgent))
       .map: res =>
         log.info(s"Found ${res.totalResultCount} artifacts from '$url'.")
         res.toResults
