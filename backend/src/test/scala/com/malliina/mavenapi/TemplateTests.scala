@@ -31,3 +31,11 @@ class TemplateTests extends munit.CatsEffectSuite:
       .map: res =>
         assertEquals(res.status, 200)
         println(res.asString)
+
+  http.test("echo".ignore): client =>
+    val url = https"api.malliina.com/logger"
+    client
+      .get(url)
+      .map: res =>
+        assertEquals(res.status, 200)
+        println(res.asString)
