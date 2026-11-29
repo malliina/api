@@ -7,6 +7,7 @@ import ch.qos.logback.classic.Level
 import com.malliina.http.HttpClient
 import com.malliina.logstreams.client.LogstreamsUtils
 import com.malliina.mavenapi.BuildInfo
+import com.malliina.values.Literals.user
 
 import scala.concurrent.duration.DurationInt
 
@@ -19,6 +20,6 @@ object AppLogging:
     )
 
   def resource[F[_]: Async](d: Dispatcher[F], http: HttpClient[F]): Resource[F, Boolean] =
-    Resource.make(LogstreamsUtils.installIfEnabled("api", userAgent, 2.seconds, d, http))(_ =>
+    Resource.make(LogstreamsUtils.installIfEnabled(user"api", userAgent, 2.seconds, d, http))(_ =>
       Sync[F].delay(LogbackUtils.loggerContext.stop())
     )
