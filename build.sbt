@@ -36,7 +36,7 @@ val frontend = project
 
 val backend = project
   .in(file("backend"))
-  .enablePlugins(ServerPlugin, FixedDebPlugin)
+  .enablePlugins(ServerPlugin)
   .settings(
     clientProject := frontend,
     dependentModule := shared,
